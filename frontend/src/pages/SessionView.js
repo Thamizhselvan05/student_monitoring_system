@@ -60,8 +60,37 @@ export const SessionView = () => {
   useEffect(() => {
     if (students.length > 0) {
       fetchSummary();
+      computeInitialRecommendation();
     }
   }, [students]);
+
+  const computeInitialRecommendation = () => {
+    const total = students.length || 1;
+    const countCF = students.filter(s => ['Confused', 'Frustrated'].includes(s.last_emotion)).length;
+    const ratio = countCF / total;
+    
+    let rec;
+    if (ratio > 0.5) {
+      rec = {
+        level: 'CRITICAL',
+        message: 'CRITICAL: More than 50% of class shows confusion/frustration.',
+        suggestion: 'Pause lecture and run a quick 2-question poll or mini-quiz.'
+      };
+    } else if (ratio >= 0.2) {
+      rec = {
+        level: 'ALERT',
+        message: 'ALERT: 20-50% of class showing confusion.',
+        suggestion: 'Try a guided code review or re-explain last topic.'
+      };
+    } else {
+      rec = {
+        level: 'OK',
+        message: 'OK: Class engagement within acceptable range.',
+        suggestion: 'Continue with current approach.'
+      };
+    }
+    setRecommendation(rec);
+  };
 
   const fetchSessionData = async () => {
     try {
