@@ -519,13 +519,7 @@ async def seed_students(session_id: str, current_user: dict = Depends(get_curren
     
     return {"message": "20 students created"}
 
-# Include router
-app.include_router(api_router)
-
-# Wrap with Socket.IO
-app = socketio.ASGIApp(sio, app)
-
-# CORS
+# CORS - Add before wrapping with Socket.IO
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -534,9 +528,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include router
+app.include_router(api_router)
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+# Wrap with Socket.IO - This must be the last step
+socket_app = socketio.ASGIApp(sio, app)
