@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
-import { KpiCard } from '@/components/KpiCard';
-import { SentimentChart } from '@/components/SentimentChart';
-import { StudentCard } from '@/components/StudentCard';
-import { RecommendationPanel } from '@/components/RecommendationPanel';
-import { TopControls } from '@/components/TopControls';
+import { useAuth } from '@/context/AuthContext.jsx';
+import { KpiCard } from '@/components/KpiCard.jsx';
+import { SentimentChart } from '@/components/SentimentChart.jsx';
+import { StudentCard } from '@/components/StudentCard.jsx';
+import { RecommendationPanel } from '@/components/RecommendationPanel.jsx';
+import { TopControls } from '@/components/TopControls.jsx';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { initSocket } from '@/utils/socket';
 import { ArrowLeft, MonitorCheck, Users } from 'lucide-react';
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+import { BACKEND_URL } from '@/config/env';
 
 export const SessionView = () => {
   const { sessionId } = useParams();

@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
-import { AuthForm } from '@/components/AuthForm';
+import { useAuth } from '@/context/AuthContext.jsx';
+import { AuthForm } from '@/components/AuthForm.jsx';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { MonitorCheck } from 'lucide-react';
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+import { BACKEND_URL } from '@/config/env';
 
 export const RegisterPage = () => {
   const [loading, setLoading] = useState(false);
@@ -17,10 +16,16 @@ export const RegisterPage = () => {
   const handleRegister = async (formData) => {
     setLoading(true);
     try {
-      const response = await axios.post(`${BACKEND_URL}/api/auth/register`, formData);
+      const response = await axios.post(`${BACKEND_URL}/api/auth/register`, {
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        role: formData.role,
+      });
       login(response.data.token, response.data.user);
       toast.success('Account created successfully!');
-      navigate('/dashboard');
+      if (response.data.user.role === 'admin') navigate('/meet/create');
+      else navigate('/student/join');
     } catch (error) {
       toast.error(error.response?.data?.detail || 'Registration failed');
     } finally {

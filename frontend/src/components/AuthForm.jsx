@@ -8,7 +8,8 @@ export const AuthForm = ({ mode, onSubmit, loading }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    password: ''
+    password: '',
+    role: 'admin',
   });
 
   const handleChange = (e) => {
@@ -30,6 +31,20 @@ export const AuthForm = ({ mode, onSubmit, loading }) => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" data-testid="auth-form">
+      {/* Role select for both login and register */}
+      <div className="space-y-2">
+        <Label htmlFor="role">I am</Label>
+        <select
+          id="role"
+          name="role"
+          value={formData.role}
+          onChange={handleChange}
+          className="w-full rounded border border-slate-700 bg-slate-800 text-white px-3 py-2"
+        >
+          <option value="admin">Teacher / Admin</option>
+          <option value="student">Student</option>
+        </select>
+      </div>
       {mode === 'register' && (
         <div className="space-y-2">
           <Label htmlFor="name">Name</Label>

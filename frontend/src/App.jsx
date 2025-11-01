@@ -1,10 +1,14 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from '@/context/AuthContext';
-import { LoginPage } from '@/pages/LoginPage';
-import { RegisterPage } from '@/pages/RegisterPage';
-import { DashboardHome } from '@/pages/DashboardHome';
-import { SessionView } from '@/pages/SessionView';
+import { AuthProvider, useAuth } from '@/context/AuthContext.jsx';
+import { LoginPage } from '@/pages/LoginPage.jsx';
+import { RegisterPage } from '@/pages/RegisterPage.jsx';
+import { DashboardHome } from '@/pages/DashboardHome.jsx';
+import { SessionView } from '@/pages/SessionView.jsx';
+import { CreateMeetingPage } from '@/pages/CreateMeetingPage.jsx';
+import { JoinMeetingPage } from '@/pages/JoinMeetingPage.jsx';
+import { MeetingRoomPage } from '@/pages/MeetingRoomPage';
+import { StudentJoinLinkPage } from '@/pages/StudentJoinLinkPage';
 import { Toaster } from 'sonner';
 import '@/App.css';
 
@@ -31,6 +35,13 @@ function App() {
         <Routes>
           <Route path="/" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+
+          {/* Meeting routes (no auth required) */}
+          <Route path="/meet/create" element={<CreateMeetingPage />} />
+          <Route path="/meet/join/:code" element={<JoinMeetingPage />} />
+          <Route path="/meet/room/:code" element={<MeetingRoomPage />} />
+          <Route path="/student/join" element={<StudentJoinLinkPage />} />
+
           <Route
             path="/dashboard"
             element={

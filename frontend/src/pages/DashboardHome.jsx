@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/AuthContext.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,8 +9,7 @@ import { toast } from 'sonner';
 import axios from 'axios';
 import { Plus, LogOut, MonitorCheck, Clock, Play } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+import { BACKEND_URL } from '@/config/env';
 
 export const DashboardHome = () => {
   const [sessions, setSessions] = useState([]);

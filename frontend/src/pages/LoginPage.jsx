@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
-import { AuthForm } from '@/components/AuthForm';
+import { useAuth } from '@/context/AuthContext.jsx';
+import { AuthForm } from '@/components/AuthForm.jsx';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { MonitorCheck } from 'lucide-react';
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+import { BACKEND_URL } from '@/config/env';
 
 export const LoginPage = () => {
   const [loading, setLoading] = useState(false);
@@ -17,10 +16,15 @@ export const LoginPage = () => {
   const handleLogin = async (formData) => {
     setLoading(true);
     try {
-      const response = await axios.post(`${BACKEND_URL}/api/auth/login`, formData);
+      const response = await axios.post(`${BACKEND_URL}/api/auth/login`, {
+        email: formData.email,
+        password: formData.password,
+      });
       login(response.data.token, response.data.user);
       toast.success('Welcome back!');
-      navigate('/dashboard');
+      const role = formData.role || response.data.user.role;
+      if (role === 'admin') navigate('/meet/create');
+      else navigate('/student/join');
     } catch (error) {
       toast.error(error.response?.data?.detail || 'Login failed');
     } finally {
